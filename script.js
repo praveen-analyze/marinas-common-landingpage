@@ -167,3 +167,20 @@ document.querySelectorAll('.topic').forEach(topic => {
   });
 });
 
+
+// ---------- Mobile hamburger menu ----------
+(function(){
+  const btn = document.querySelector('.menu-toggle');
+  const nav = document.getElementById('site-nav');
+  if(!btn || !nav) return;
+  const setOpen = (open) => {
+    nav.classList.toggle('open', open);
+    btn.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', open);
+    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  };
+  btn.addEventListener('click', () => setOpen(!nav.classList.contains('open')));
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+  document.addEventListener('click', (e) => { if(!btn.contains(e.target) && !nav.contains(e.target)) setOpen(false); });
+  window.addEventListener('resize', () => { if(window.innerWidth > 920) setOpen(false); });
+})();
